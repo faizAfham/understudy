@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Understudy",
+  "version": "0.1.0",
+  "description": "An assistant that runs on Gemini Nano on your device, calls the cloud only when needed, and learns what many people ask.",
+  "minimum_chrome_version": "139",
+  "permissions": ["sidePanel", "storage", "tabs", "scripting", "activeTab"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "action": { "default_title": "Open Understudy" },
+  "commands": {
+    "open-understudy": { "suggested_key": { "default": "Alt+U", "mac": "Alt+U" }, "description": "Open Understudy" }
+  },
+  "content_scripts": [{ "matches": ["http://*/*", "https://*/*"], "js": ["content.js"], "run_at": "document_idle" }]
+}

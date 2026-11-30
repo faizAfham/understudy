@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Understudy</title>
+<meta name="description" content="An assistant that runs on Gemini Nano on your device, calls the cloud only when it has to, and learns what many people ask.">
+<style>
+:root{--bg:#f6f7fb;--ink:#16202e;--muted:#566075;--line:#e0e4ec;--dev:#0d7a56;--dev-soft:#dcf4ea;--cloud:#3742b8;--cloud-soft:#e5e8ff;--accent:#4f5bd5}
+@media (prefers-color-scheme:dark){:root{--bg:#10141b;--ink:#e8ecf3;--muted:#9aa3b4;--line:#2a3242;--dev:#5fd0a6;--dev-soft:#17352a;--cloud:#9aa3ff;--cloud-soft:#232847;--accent:#8d97ff;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:48px max(16px,env(safe-area-inset-left)) 64px;display:grid;gap:28px}
+h1{font-size:clamp(2rem,6vw,3rem);margin:0;letter-spacing:-.02em;line-height:1.1}
+h2{font-size:1.15rem;margin:0 0 8px}
+p{margin:0;max-width:65ch}
+.lead{font-size:1.15rem;color:var(--muted)}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.b{font-size:13px;font-weight:700;padding:5px 10px;border-radius:999px}
+.dev{background:var(--dev-soft);color:var(--dev)}.cloud{background:var(--cloud-soft);color:var(--cloud)}
+.card{border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:grid;gap:8px}
+ol{margin:0;padding-left:20px;display:grid;gap:6px}
+a{color:var(--accent)}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:10px 16px;border-radius:9px;font-weight:600}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+code{font-size:.9em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header style="display:grid;gap:14px">
+    <h1>Understudy</h1>
+    <p class="lead">An assistant that runs on Gemini Nano on your device, calls the cloud only when it has to, and learns what many people ask. Help gets faster, cheaper and more local the more people use it.</p>
+    <div class="badges"><span class="b dev">On device · 180 ms · free</span><span class="b cloud">Cloud · 2 private items hidden</span></div>
+    <div class="row"><a class="btn" href="demo/index.html">Open the demo site</a><a href="https://github.com/">Source code on GitHub</a></div>
+  </header>
+
+  <section class="card">
+    <h2>What it does</h2>
+    <p><b>Show me where:</b> ask "download my e-ticket" and a pointer walks you to each button. <b>Fix this:</b> select an error and get a plain explanation with the pointer on the fix.</p>
+  </section>
+
+  <section class="card">
+    <h2>How it decides where to run</h2>
+    <ol>
+      <li>Gemini Nano, on your device, works out which task you want.</li>
+      <li>If many people have needed that task, its steps are already learned, and Nano replays them on your device. It is instant and free.</li>
+      <li>If not, private items such as PAN, account numbers and names are hidden on your device. You see exactly what will be sent, then the cloud plans the step.</li>
+      <li>Once 3 people need the same task, the steps are saved for everyone, as labels only and never personal values.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>Try it</h2>
+    <ol>
+      <li>Use Chrome 139 or later. Enable <code>chrome://flags/#prompt-api-for-gemini-nano-multimodal-input</code>, then restart. Without Nano, everything runs through the cloud.</li>
+      <li>Download the extension, unzip it, then in <code>chrome://extensions</code> turn on Developer mode and click Load unpacked.</li>
+      <li>Open the <a href="demo/index.html">demo site</a> and press Alt+U. Try "Download my e-ticket". Or open My account, then Pending payments, select the error and press Fix this.</li>
+    </ol>
+  </section>
+
+  <p style="font-size:13px;color:var(--muted)">Built for #BuildHybridAI 2026 with Firebase AI Logic, Firestore, App Check, Remote Config and Hosting. RailEasy is a fictional demo site.</p>
+</div>
+</body>
+</html>

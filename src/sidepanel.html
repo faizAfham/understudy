@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Understudy</title>
+<link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><h1>Understudy</h1><span id="site" class="muted"></span></div>
+    <div id="meter" class="meter" title="Where your requests ran">–</div>
+  </header>
+
+  <nav class="skills" aria-label="Skills">
+    <button id="sk-where" class="skill on" aria-pressed="true">Show me where</button>
+    <button id="sk-fix" class="skill" aria-pressed="false">Fix this</button>
+  </nav>
+
+  <form id="ask">
+    <label for="goal" class="sr">What do you need?</label>
+    <input id="goal" autocomplete="off" placeholder="e.g. Download my e-ticket">
+    <button id="go" type="submit">Go</button>
+  </form>
+
+  <main id="feed" aria-live="polite"></main>
+
+  <section class="bank">
+    <h2>Learned on this site</h2>
+    <ul id="recipes"><li class="muted">Nothing learned here yet.</li></ul>
+  </section>
+
+  <details class="settings">
+    <summary>Setup</summary>
+    <div class="row"><span>Gemini Nano</span><b id="nano">checking…</b><button id="dl" type="button">Download model</button></div>
+    <div class="row"><span>App Check debug token</span><code id="token"></code><button id="copy" type="button">Copy</button></div>
+    <div class="row"><span>Test person</span><code id="who"></code><button id="newuser" type="button">Switch to a new test person</button></div>
+    <p class="muted small">Register the debug token in Firebase console → App Check → Apps → Manage debug tokens. "Switch to a new test person" signs in as a fresh anonymous user, to show learning from several people.</p>
+  </details>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

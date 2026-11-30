@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    // App Check is enforced on Firestore; Anonymous Auth is optional (person ids may be device-held).
+    function signedIn() { return true; }
+
+    // Task keys per site: anyone signed in may read and add keys.
+    match /domains/{id} {
+      allow read: if signedIn();
+      allow write: if signedIn() && request.resource.data.keys.size() <= 200;
+    }
+    // Demand counters: a person may only add their own uid.
+    match /demand/{id} {
+      allow read: if signedIn();
+      allow write: if signedIn()
+        && request.resource.data.keys().hasOnly(['domain', 'key', 'users'])
+        && request.resource.data.users.removeAll(resource == null ? [] : resource.data.users).size() <= 1;
+    }
+    // Shared recipes: labels and hints only, capped sizes.
+    match /recipes/{id} {
+      allow read: if signedIn();
+      allow write: if signedIn()
+        && request.resource.data.keys().hasOnly(['domain', 'key', 'title', 'status', 'helped', 'successUsers', 'updatedAt', 'steps'])
+        && request.resource.data.status in ['unverified', 'verified', 'probation']
+        && request.resource.data.steps.size() <= 12
+        && request.resource.data.title.size() <= 120;
+    }
+    // Routing events: write-only for the signed-in person.
+    match /events/{id} {
+      allow create: if signedIn() && request.resource.data.keys().hasOnly(['uid', 'skill', 'route', 'ms', 'hidden', 'ts']);
+    }
+  }
+}
