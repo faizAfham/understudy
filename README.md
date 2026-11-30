@@ -35,7 +35,7 @@ The idea follows published work on cutting large-model calls with teacher-studen
 | Structured output | `responseConstraint` on device, `responseJsonSchema` in the cloud |
 
 Other Firebase products:
-- **App Check** (enforced on AI Logic and Firestore)
+- **App Check** (enforced on Firestore; every AI Logic request carries a token)
 - **Firestore** (recipes, demand, events)
 - **Remote Config** (thresholds)
 - **Authentication** (anonymous, when enabled; otherwise a device-held person id)
