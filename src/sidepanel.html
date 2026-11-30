@@ -20,6 +20,7 @@
   <form id="ask">
     <label for="goal" class="sr">What do you need?</label>
     <input id="goal" autocomplete="off" placeholder="e.g. Download my e-ticket">
+    <button id="mic" type="button" aria-label="Press to talk" title="Press to talk (Alt+Shift+U)">🎤</button>
     <button id="go" type="submit">Go</button>
   </form>
 
@@ -32,10 +33,11 @@
 
   <details class="settings">
     <summary>Setup</summary>
+    <div class="row"><span>Speak answers</span><input type="checkbox" id="speakToggle" checked aria-label="Speak answers aloud"></div>
     <div class="row"><span>Gemini Nano</span><b id="nano">checking…</b><button id="dl" type="button">Download model</button></div>
     <div class="row"><span>App Check debug token</span><code id="token"></code><button id="copy" type="button">Copy</button></div>
     <div class="row"><span>Test person</span><code id="who"></code><button id="newuser" type="button">Switch to a new test person</button></div>
-    <p class="muted small">Register the debug token in Firebase console → App Check → Apps → Manage debug tokens. "Switch to a new test person" signs in as a fresh anonymous user, to show learning from several people.</p>
+    <p class="muted small">Voice: press 🎤 (or Alt+Shift+U) and speak; it listens only after you press. Speech-to-text uses Chrome's speech service; the answers follow the device/cloud routing. Register the debug token in Firebase console → App Check → Apps → Manage debug tokens. "Switch to a new test person" signs in as a fresh anonymous user, to show learning from several people.</p>
   </details>
   <script src="sidepanel.js"></script>
 </body>

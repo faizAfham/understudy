@@ -12,7 +12,7 @@ People get stuck on websites and paste screenshots into cloud chatbots. Understu
 | **Show me where** | Ask "download my e-ticket" and a pointer walks you to each button, step by step. |
 | **Fix this** | Select an error message; get a plain explanation and the pointer on the fix. |
 
-Every answer carries a badge saying where it ran (`On device · 180 ms · free` or `Cloud · 2 private items hidden`). A meter shows today's on-device share.
+Ask by typing or by voice: press 🎤 (push-to-talk; it never listens on its own), and answers are spoken aloud. Every answer carries a badge saying where it ran (`On device · 180 ms · free` or `Cloud · 2 private items hidden`). A meter shows today's on-device share.
 
 ## How the hybrid routing works
 1. **Task key (on device).** Gemini Nano maps the request to a known task on the site, for example `raileasy · download-e-ticket`.
@@ -53,9 +53,18 @@ Without Gemini Nano, everything still works through the cloud. Private items are
 
 Firestore rules live in `firestore.rules`. Run the self-check for the private-item rules with `node test/privacy.test.mjs`.
 
+## Next steps (roadmap)
+1. **Anywhere on the PC.** "Explain this" for any app on screen. The person grants screen capture once; Gemini Nano reads the screenshot on the device (Nano accepts image input), and the cloud is used only with consent.
+2. **Anywhere on the phone.** An Android app on Firebase AI Logic (Gemini Nano on supported phones), with an overlay button, screen understanding and the same shared recipe bank.
+3. **Indian languages for elderly and first-time users.** Hindi, Bengali, Marathi, Tamil, Telugu, Kannada, Gujarati, Malayalam and Punjabi, with voice in and voice out.
+   - Translation happens on the device where possible; the cloud handles languages Nano can't speak yet.
+   - Recipes are language-independent, so one person's lesson helps everyone, in any language.
+4. **Push-to-talk stays the default.** It never listens unless you press the button. A wake phrase would only ever be an opt-in.
+
 ## Honest limits
 - Learning counts are client-reported, so one person could pose as several (a real sign-in fixes this).
 - On-device private-item detection can miss things, which is why pattern rules run first and you see a preview before every send.
+- Speech-to-text uses Chrome's speech service; only the AI answers follow the device/cloud routing.
 - The demo site "RailEasy" is fictional.
 
 All code was written during the contest period (from Nov 11, 2026). License: Apache-2.0.

@@ -37,3 +37,7 @@ mark{background:var(--warn-soft);color:var(--warn);border-radius:3px;padding:0 2
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:12.5px}
 .row span{min-width:120px;color:var(--muted)}
 code{font-size:11px;word-break:break-all}
+#mic{font-size:16px;padding:7px 10px}
+#mic.on{background:#c62f2f;border-color:#c62f2f;color:#fff;animation:mp 1s infinite}
+@keyframes mp{50%{opacity:.6}}
+@media (prefers-reduced-motion:reduce){#mic.on{animation:none}}

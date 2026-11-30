@@ -26,6 +26,32 @@ function buttons(el, defs) {
     b.onclick = () => { row.remove(); res(val); }; row.append(b);
   }));
 }
+// ---------- push-to-talk + spoken answers ----------
+function speak(t) {
+  if (!$('speakToggle')?.checked || !t || !('speechSynthesis' in self)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(t); u.lang = 'en-IN'; u.rate = 0.95;
+  speechSynthesis.speak(u);
+}
+let rec = null;
+async function listen() {
+  if (rec) { rec.stop(); return; } // press again to stop
+  const SR = self.SpeechRecognition || self.webkitSpeechRecognition;
+  if (!SR) { text(card(), 'Voice input is not available in this browser.'); return; }
+  const perm = await navigator.permissions.query({ name: 'microphone' }).catch(() => ({ state: 'prompt' }));
+  if (perm.state !== 'granted') { chrome.tabs.create({ url: chrome.runtime.getURL('permission.html') }); return; }
+  rec = new SR(); rec.lang = 'en-IN'; rec.interimResults = true; rec.maxAlternatives = 1;
+  $('mic').classList.add('on'); $('mic').setAttribute('aria-label', 'Listening… press to stop'); $('goal').placeholder = 'Listening…';
+  let final = '';
+  rec.onresult = (e) => { final = [...e.results].map((r) => r[0].transcript).join(' '); $('goal').value = final; };
+  rec.onerror = (e) => { if (e.error !== 'no-speech' && e.error !== 'aborted') text(card(), 'Voice error: ' + e.error).className = 'muted small'; };
+  rec.onend = () => {
+    rec = null; $('mic').classList.remove('on'); $('mic').setAttribute('aria-label', 'Press to talk'); setSkill(skill);
+    if (final.trim()) $('ask').requestSubmit();
+  };
+  rec.start();
+}
+
 const devBadge = (ms) => `On device · ${ms} ms · free`;
 const cloudBadge = (ms, hidden) => `Cloud · ${ms} ms${hidden ? ` · ${hidden} private item${hidden > 1 ? 's' : ''} hidden` : ''}`;
 
@@ -156,7 +182,7 @@ async function showMeWhere(goal) {
       L.logEvent({ skill: 'where', route: 'cloud', ms: r.ms, hidden: r.hidden });
       await bump('cloud', r.hidden);
       if (r.data.done || r.data.id === 'none') {
-        const c = card(); badge(c, cloudBadge(r.ms, r.hidden), 'cloud'); text(c, r.data.message || 'Done.');
+        const c = card(); badge(c, cloudBadge(r.ms, r.hidden), 'cloud'); text(c, r.data.message || 'Done.'); speak(r.data.message || 'Done.');
         break;
       }
       // Same button again on the same page means the last click already did it.
@@ -174,7 +200,7 @@ async function showMeWhere(goal) {
     const label = source === 'device' ? devBadge(ms) : cloudBadge(ms, hidden);
     await send(tab.id, { type: 'point', id: pick, hint, badge: label, source });
     const c = card(); badge(c, label, source === 'device' ? 'dev' : 'cloud');
-    text(c, `Step ${i + 1}: ${hint}`); text(c, `→ “${el?.label}”`).className = 'muted small';
+    text(c, `Step ${i + 1}: ${hint}`); speak(hint); text(c, `→ “${el?.label}”`).className = 'muted small';
     const auto = recipe?.status === 'verified' && replayOk;
     const go = auto ? await new Promise((r) => setTimeout(() => r(true), 1400)) : await buttons(c, [['Do it', true, true], ['Stop', false]]);
     if (!go) { await send(tab.id, { type: 'clear' }); break; }
@@ -224,7 +250,7 @@ async function fixThis(goal) {
   L.logEvent({ skill: 'fix', route: r.source, ms: r.ms, hidden: r.hidden || 0 });
   await bump(r.source, r.hidden || 0);
   const c = card(); const lbl = r.source === 'device' ? devBadge(r.ms) : cloudBadge(r.ms, r.hidden);
-  badge(c, lbl, r.source === 'device' ? 'dev' : 'cloud'); text(c, r.data.explanation);
+  badge(c, lbl, r.source === 'device' ? 'dev' : 'cloud'); text(c, r.data.explanation); speak(r.data.explanation);
   if (r.data.id && r.data.id !== 'none') await send(tab.id, { type: 'point', id: r.data.id, hint: 'Try this', badge: lbl, source: r.source });
 }
 
@@ -254,6 +280,8 @@ async function init() {
   $('copy').onclick = () => navigator.clipboard.writeText($('token').textContent).catch(() => {});
   $('sk-where').onclick = () => setSkill('where');
   $('sk-fix').onclick = () => setSkill('fix');
+  $('mic').onclick = listen;
+  document.addEventListener('keydown', (e) => { if (e.altKey && e.shiftKey && e.code === 'KeyU') { e.preventDefault(); listen(); } });
   const ns = await nanoStatus(); $('nano').textContent = ns;
   $('dl').onclick = async () => { try { await downloadNano((p) => ($('nano').textContent = `downloading ${Math.round(p * 100)}%`)); $('nano').textContent = await nanoStatus(); } catch (e) { $('nano').textContent = 'unavailable: ' + e.message; } };
   showMeter();
